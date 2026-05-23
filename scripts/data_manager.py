@@ -18,6 +18,15 @@ def ensure_dirs():
     os.makedirs(KB_DIR, exist_ok=True)
 
 
+def init_data():
+    ensure_dirs()
+    if not os.path.exists(ROLES_FILE):
+        save_roles({"active_role_id": None, "roles": {}})
+    if not os.path.exists(MEMORY_FILE):
+        save_memory({"memories": []})
+    return {"success": True, "message": "数据初始化完成"}
+
+
 def load_roles():
     ensure_dirs()
     if not os.path.exists(ROLES_FILE):
